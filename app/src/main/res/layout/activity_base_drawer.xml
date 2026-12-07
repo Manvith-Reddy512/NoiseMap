@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    This is the shared "shell" every screen gets wrapped inside of, so
+    the profile panel can slide in on top of ANY screen — just like
+    LinkedIn's profile drawer works from every tab.
+
+    - #contentFrame is an empty placeholder. At runtime, BaseActivity.java
+      inflates each screen's own layout (activity_main.xml, etc.) into it.
+    - The <include> below is the sliding panel itself (see
+      drawer_profile_content.xml for what's inside it).
+
+    You should NOT put this in any Activity's setContentView() yourself —
+    BaseActivity.java does that automatically for every screen that
+    extends it.
+-->
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:backgroundTint="@color/accent_emerald"
+    android:fitsSystemWindows="true">
+
+    <!-- Main screen content is inserted here at runtime. -->
+    <FrameLayout
+        android:id="@+id/contentFrame"
+        android:layout_width="match_parent"
+        android:backgroundTint="@color/accent_emerald"
+        android:layout_height="match_parent" />
+
+    <!-- The sliding profile panel — off-screen until the drawer opens. -->
+    <include
+        android:id="@+id/drawerPanel"
+        layout="@layout/drawer_profile_content" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

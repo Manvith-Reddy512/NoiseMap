@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Sign up screen: username, email, password, confirm password.
+    After a successful signup, Cognito sends a verification code to the
+    email — we show a second box to enter it.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create Account"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ============ SIGN UP FORM ============ -->
+        <LinearLayout
+            android:id="@+id/layoutSignUpForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/etUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Username"
+                android:textColor="@color/text_secondary"
+                android:textColorHint="@color/text_3"
+                android:inputType="textNoSuggestions"
+                android:importantForAutofill="no"
+                android:layout_marginBottom="12dp"
+                android:background="@color/card_background"
+                android:padding="14dp" />
+
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Email"
+                android:textColor="@color/text_secondary"
+                android:textColorHint="@color/text_3"
+                android:inputType="textEmailAddress"
+                android:layout_marginBottom="12dp"
+                android:background="@color/card_background"
+                android:padding="14dp" />
+
+            <!-- Password with show/hide toggle -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:textColor="@color/text_4"
+                android:textColorHint="@color/text_3"
+                app:passwordToggleEnabled="true"
+                app:boxBackgroundColor="@color/card_background"
+                app:passwordToggleTint="@color/text_secondary"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Password"
+                    android:textColorHint="@color/text_3"
+                    android:textColor="@color/text_secondary"
+                    android:inputType="textPassword"
+                    android:background="@color/card_background"
+                    android:padding="14dp"
+                    android:autofillHints="newPassword"
+                    android:importantForAutofill="no"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Confirm Password with show/hide toggle -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                app:passwordToggleEnabled="true"
+                android:textColor="@color/text_4"
+                android:textColorHint="@color/text_3"
+                app:passwordToggleTint="@color/text_secondary"
+                app:boxBackgroundColor="@color/card_background"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etConfirmPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Confirm Password"
+                    android:textColorHint="@color/text_3"
+                    android:textColor="@color/text_secondary"
+                    android:inputType="textPassword"
+                    android:padding="14dp"
+                    android:background="@color/card_background"
+                    android:autofillHints="newPassword" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/tvError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#D32F2F"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnSignUp"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Create Account"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/primary_purple"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/tvGoToLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Already have an account? Login"
+                android:textColor="@color/primary_purple"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+        <!-- ============ VERIFICATION CODE FORM ============
+             Hidden at first. Shown after Cognito sends the code. -->
+        <LinearLayout
+            android:id="@+id/layoutVerification"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Check your email"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvVerificationHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="We sent a verification code to your email. Enter it below."
+                android:textColor="@color/text_secondary"
+                android:layout_marginBottom="20dp" />
+
+            <EditText
+                android:id="@+id/etVerificationCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Verification code"
+                android:inputType="numberDecimal"
+                android:textColor="@color/text_secondary"
+                android:textColorHint="@color/text_4"
+                android:layout_marginBottom="20dp"
+                android:background="@color/card_background"
+                android:padding="14dp" />
+
+            <TextView
+                android:id="@+id/tvVerificationError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#D32F2F"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Verify &amp; Continue"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/primary_purple" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

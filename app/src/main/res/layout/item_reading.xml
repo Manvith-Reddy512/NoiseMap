@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    This is the layout for ONE row in the History list.
+    RecyclerView will inflate (create) one of these for each reading,
+    and reuse them as you scroll (that's what makes it more efficient
+    than a plain ListView).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/map_placeholder"
+    android:paddingTop="40dp"
+    android:paddingBottom="40dp"
+    android:layout_marginBottom="12dp">
+
+    <TextView
+        android:id="@+id/tvItemDbValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="72 dB(A)"
+        android:layout_marginLeft="10dp"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary_purple" />
+
+    <TextView
+        android:id="@+id/tvItemCategory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginLeft="10dp"
+        android:text="Traffic"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary" />
+
+    <TextView
+        android:id="@+id/tvItemLocationAndTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginLeft="10dp"
+        android:text="Koramangala, Bengaluru | 12 May 2025, 10:42 AM"
+        android:textSize="12sp"
+        android:textColor="@color/text_secondary" />
+
+</LinearLayout>

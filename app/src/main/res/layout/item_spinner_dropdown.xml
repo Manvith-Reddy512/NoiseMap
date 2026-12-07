@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    One row in the Spinner's OPEN dropdown list (Day / Week / Month).
+    Save this as: app/src/main/res/layout/item_spinner_dropdown.xml
+-->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="12dp"
+    android:textSize="14sp"
+    android:textColor="@color/text_primary"
+    android:background="@color/white" />

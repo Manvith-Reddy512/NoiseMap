@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    This is the Home Dashboard screen (Screen 3 in your flow diagram).
+    It's a simple, scrollable screen so it works well on any phone size.
+
+    Layout structure (top to bottom):
+    1. Toolbar-like header: a hamburger (☰) menu icon that opens the whole
+       Profile/Settings screen, plus the current location
+    2. A "card" showing the live GPS location (tap it to refresh)
+    3. A "card" showing the last recorded dB reading (placeholder text for now)
+    4. A "Start Recording" button
+    5. A real Google Map heatmap preview of where you are (fixed 10 km circle)
+    6. A simple bottom navigation bar (Home / Map / History / Analytics) —
+       Profile now lives behind the hamburger icon instead of here
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@color/white">
+
+    <!-- ===================== HEADER ===================== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp"
+        android:background="@color/primary_purple">
+
+        <!-- Hamburger menu icon (three dashes). Tapping it opens the
+             whole Profile / Settings screen, instead of Profile living
+             in the bottom navigation bar. -->
+        <TextView
+            android:id="@+id/btnMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="☰"
+            android:textSize="24sp"
+            android:textColor="@color/white"
+            android:paddingEnd="16dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/tvLocationHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Locating..."
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- ===================== SCROLLABLE CONTENT ===================== -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- ============ CARD: Current Location (tap to refresh GPS) ============ -->
+            <LinearLayout
+                android:id="@+id/cardLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/card_background"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Current Location (tap to refresh)"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvCurrentCoordinates"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="--"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- ============ CARD: Last Recorded ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/card_background"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Last Recorded"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvLastRecordedValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="68 dB(A)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLastRecordedLevel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Moderate"
+                    android:textColor="@color/moderate_orange"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+            <!-- ============ BUTTON: Start Recording ============ -->
+            <Button
+                android:id="@+id/btnStartRecording"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Start Recording"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:backgroundTint="@color/primary_purple"
+                android:layout_marginBottom="16dp" />
+
+            <!-- ============ HEATMAP PREVIEW (fixed 10 km around you) ============ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Noise heatmap near you · last 7 days (10 km)"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp" />
+
+            <!-- A real Google Map. In MainActivity.java its gestures are
+                 switched off, so it works as a fixed preview and doesn't
+                 fight with the page's scrolling. Tapping it opens MapActivity.
+                 If you still have a placeholder TextView with the id
+                 "mapPreview", delete it — this MapView replaces it. -->
+            <com.google.android.gms.maps.MapView
+                android:id="@+id/mapPreview"
+                android:layout_width="match_parent"
+                android:layout_height="220dp" />
+
+            <TextView
+                android:id="@+id/tvPreviewStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Loading heatmap..."
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- ===================== BOTTOM NAVIGATION (shared across screens) ===================== -->
+    <include layout="@layout/bottom_nav" />
+
+</LinearLayout>

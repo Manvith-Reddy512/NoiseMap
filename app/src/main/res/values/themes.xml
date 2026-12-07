@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MAD_Project" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand colors, wired to colors.xml (navy / emerald / amber theme). -->
+        <item name="colorPrimary">@color/primary_navy</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <item name="colorSecondary">@color/accent_emerald</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Status bar background — this is the strip you're seeing. -->
+        <item name="android:statusBarColor">@color/primary_navy</item>
+
+        <!-- Navy is dark, so status bar icons (clock, battery, signal)
+             need to be WHITE to stay visible. false = light/white icons. -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.MAD_Project" parent="Base.Theme.MAD_Project" />
+</resources>

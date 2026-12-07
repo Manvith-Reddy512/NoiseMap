@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- White circular background -->
+    <path
+        android:fillColor="#F0F0F0"
+        android:pathData="
+            M32,2
+            A30,30 0,1 1,32 62
+            A30,30 0,1 1,32 2 Z" />
+
+    <!-- Head -->
+    <path
+        android:fillColor="#A8A8A8"
+        android:pathData="
+            M32,15
+            A8,8 0,1 1,32 31
+            A8,8 0,1 1,32 15 Z" />
+
+    <!-- Shoulders and body -->
+    <path
+        android:fillColor="#A8A8A8"
+        android:pathData="
+            M32,34
+            C22,34 15,40 13,49
+            L12,54
+            C12,57 15,59 18,59
+            L46,59
+            C49,59 52,57 52,54
+            L51,49
+            C49,40 42,34 32,34 Z" />
+
+</vector>
+
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--&lt;!&ndash;-->
+<!--    Save this as: app/src/main/res/drawable/ic_profile_default.xml-->
+<!--    This is the default profile picture — a simple person silhouette on a-->
+<!--    purple circle. Replace it with your own drawable whenever it's ready.-->
+<!--    In the drawer header, swap the ImageView's src to @drawable/your_drawable.-->
+<!--&ndash;&gt;-->
+<!--<layer-list xmlns:android="http://schemas.android.com/apk/res/android">-->
+
+<!--    &lt;!&ndash; Purple circle background &ndash;&gt;-->
+<!--    <item>-->
+<!--        <shape android:shape="oval">-->
+<!--            <solid android:color="@color/primary_purple" />-->
+<!--        </shape>-->
+<!--    </item>-->
+
+<!--    &lt;!&ndash; White person silhouette (head + body) &ndash;&gt;-->
+<!--    <item-->
+<!--        android:top="10dp"-->
+<!--        android:bottom="4dp"-->
+<!--        android:left="16dp"-->
+<!--        android:right="16dp">-->
+<!--        <layer-list>-->
+<!--            &lt;!&ndash; Head &ndash;&gt;-->
+<!--            <item-->
+<!--                android:bottom="20dp"-->
+<!--                android:left="8dp"-->
+<!--                android:right="8dp">-->
+<!--                <shape android:shape="oval">-->
+<!--                    <solid android:color="@color/white" />-->
+<!--                </shape>-->
+<!--            </item>-->
+<!--            &lt;!&ndash; Body arc &ndash;&gt;-->
+<!--            <item android:top="28dp">-->
+<!--                <shape android:shape="rectangle">-->
+<!--&lt;!&ndash;                    <solid android:color="@color/white" />&ndash;&gt;-->
+<!--                    <corners android:topLeftRadius="20dp" android:topRightRadius="20dp" />-->
+<!--                </shape>-->
+<!--            </item>-->
+<!--        </layer-list>-->
+<!--    </item>-->
+
+<!--</layer-list>-->

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Root is now a vertical LinearLayout (not a ScrollView) so the bottom
+    nav bar can sit BELOW the scrollable content, instead of scrolling
+    away with it.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@color/white">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Header row with hamburger menu icon -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
+
+                <TextView
+                    android:id="@+id/btnMenu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="☰"
+                    android:textSize="24sp"
+                    android:textColor="@color/text_primary"
+                    android:paddingEnd="16dp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Recording Screen"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Big dB value display — this is the RUNNING AVERAGE across
+                 the whole recording, and the number that gets saved on
+                 Submit (see RecordingActivity.java). -->
+            <TextView
+                android:id="@+id/tvDbValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="-- dB(A)"
+                android:textSize="48sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary_purple" />
+
+            <!-- Shows the live, INSTANT reading — just so you can see what
+                 the mic is picking up right now. This is NOT what gets saved. -->
+            <TextView
+                android:id="@+id/tvAverageDb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginTop="4dp"
+                android:text="Current: -- dB(A)"
+                android:textSize="16sp"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="32dp"
+                android:text="Tap Start to begin"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Select Noise Source"
+                android:textColor="@color/text_secondary"
+                android:layout_marginBottom="8dp" />
+
+            <RadioGroup
+                android:id="@+id/radioGroupSource"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="32dp">
+
+                <RadioButton
+                    android:id="@+id/radioTraffic"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Traffic"
+                    app:buttonTint="@xml/radio_button_colors"
+                    android:textColor="@color/text_secondary"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/radioConstruction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:buttonTint="@xml/radio_button_colors"
+                    android:textColor="@color/text_secondary"
+                    android:text="Construction" />
+
+                <RadioButton
+                    android:id="@+id/radioIndustrial"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:buttonTint="@xml/radio_button_colors"
+                    android:textColor="@color/text_secondary"
+                    android:text="Industrial" />
+
+                <RadioButton
+                    android:id="@+id/radioFestivalCrowd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:buttonTint="@xml/radio_button_colors"
+                    android:textColor="@color/text_secondary"
+                    android:text="Festival/Crowd" />
+
+                <RadioButton
+                    android:id="@+id/radioOther"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:buttonTint="@xml/radio_button_colors"
+                    android:textColor="@color/text_secondary"
+                    android:text="Other" />
+
+            </RadioGroup>
+
+            <Button
+                android:id="@+id/btnToggleRecording"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Start Recording"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/primary_purple"
+                android:layout_marginBottom="16dp" />
+
+            <Button
+                android:id="@+id/btnSubmitReading"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Submit Reading"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/accent_emerald" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- ===================== BOTTOM NAVIGATION (shared across screens) ===================== -->
+    <include layout="@layout/bottom_nav" />
+
+</LinearLayout>

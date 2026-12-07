@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Put this inside: app/src/main/res/values/colors.xml
+    If a colors.xml already exists in your project, just add these
+    lines inside the existing <resources> tag instead of replacing the file.
+
+    THEME: navy / emerald / amber.
+
+    The names on the left (primary_purple, moderate_orange, etc.) are kept
+    exactly as-is because every layout file in the app already references
+    them by that name — only their VALUES changed below. Renaming them
+    would mean editing @color/primary_purple in 19 different XML files for
+    no benefit. The new names on the right (primary_navy, accent_emerald...)
+    point to the exact same values, so you can use whichever name you like
+    in anything you build from here on.
+-->
+<resources>
+
+    <!-- ===== Base canvas & cards ===== -->
+    <color name="white">#FFFFFF</color>
+    <color name="card_background">#F4F6F8</color>
+    <color name="map_placeholder">#E2E8F0</color> <!-- Neutral Slate -->
+
+    <!-- ===== Brand / accent (used for headers, buttons, links, active tabs) ===== -->
+    <color name="primary_purple">#0F172A</color>  <!-- now Deep Midnight Navy -->
+    <color name="primary_navy">#0F172A</color>    <!-- same value, new name -->
+    <color name="accent_emerald">#10B981</color>  <!-- Vibrant Emerald — new, for future CTAs/success states -->
+
+    <!-- "Moderate" noise-level label + the Submit Reading button -->
+    <color name="moderate_orange">#F59E0B</color> <!-- now Warm Amber -->
+    <color name="moderate_amber">#F59E0B</color>  <!-- same value, new name -->
+
+    <!-- ===== Typography scale ===== -->
+    <color name="text_primary">#0F172A</color>    <!-- High-contrast headings -->
+    <color name="text_secondary">#334155</color>  <!-- Readable body text -->
+    <color name="text_3">#64748B</color>          <!-- Subtitles & metadata — new, not yet used anywhere -->
+    <color name="text_4">#94A3B8</color>          <!-- Captions & placeholders — new, not yet used anywhere -->
+
+    <color name="switch_on_color">#4CAF50</color>
+    <color name="switch_off_color">#9E9E9E</color>
+
+    <color name="switch_track_on_color">#A5D6A7</color>
+    <color name="switch_track_off_color">#E0E0E0</color>
+</resources>
+
+
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--&lt;!&ndash;-->
+<!--    Put this inside: app/src/main/res/values/colors.xml-->
+<!--    If a colors.xml already exists in your project, just add these-->
+<!--    lines inside the existing <resources> tag instead of replacing the file.-->
+<!--&ndash;&gt;-->
+<!--<resources>-->
+<!--    <color name="white">#FFFFFF</color>-->
+<!--    <color name="primary_purple">#5B3FE0</color>-->
+<!--    <color name="card_background">#F2ECEC</color>-->
+<!--    <color name="text_primary">#1A1A1A</color>-->
+<!--    <color name="text_secondary">#2A2A2A</color>-->
+<!--    <color name="text_4">#3F3F3F</color>-->
+<!--    <color name="text_3">#858585</color>-->
+<!--    <color name="moderate_orange">#E8A33D</color>-->
+<!--    <color name="map_placeholder">#E4E4D2</color>-->
+<!--</resources>-->
